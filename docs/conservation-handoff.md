@@ -7,3 +7,5 @@ CLI 和 HTTP 接受相同命令体。实物操作先执行 `intake.open`、`inta
 `lookup.search` 请求带 lookup、accession、query、source_language 和 target_language。相近词条无法自动确定时，操作员通过 `lookup.choose` 确认本次查询确实命中的词。查具体出处用 `lookup.quote`。签发使用 `packet.issue` 并带修护桌目的。已签出包固定选择，检查可用 `packet.view`、`packet.verify`、`packet.summary`。
 
 查阅员只能读取公开译文与当前状态。管理员可核对原样盒编号与见证收据。物件和译文资料的改动使历史包状态变为 stale，并停止返回旧词语内容。
+
+自动选词抽查用 `spot.open` 基于查词单建单并冻结当时依据；复核员经 `spot.judge` 盲判（可选候选外核准词或 `NO-MATCH`），分歧由独立第三人 `spot.adjudicate` 裁定，定论后幂等计分。旧查词单缺冻结依据时建单即 `unverifiable`，不计分。详见[自动选词抽查](spot-checks.md)。

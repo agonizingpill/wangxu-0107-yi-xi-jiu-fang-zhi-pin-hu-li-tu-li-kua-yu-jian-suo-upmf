@@ -1,5 +1,5 @@
 """The shared CLI and HTTP operation names for the conservation intake ledger."""
-from domain import care_rules, glossary, intakes, packets, retrieval
+from domain import care_rules, glossary, intakes, packets, retrieval, spot_checks
 
 READ = {"admin", "operator", "viewer"}
 WORK = {"admin", "operator"}
@@ -32,6 +32,14 @@ OPERATIONS = {
     "packet.batch": (packets.validate_batch, WORK),
     "packet.for_accession": (packets.for_accession, READ),
     "packet.summary": (packets.summary, READ),
+    "spot.open": (spot_checks.open_check, SUPERVISE),
+    "spot.judge": (spot_checks.judge, READ),
+    "spot.adjudicate": (spot_checks.adjudicate, SUPERVISE),
+    "spot.score": (spot_checks.score, SUPERVISE),
+    "spot.view": (spot_checks.view, READ),
+    "spot.queue": (spot_checks.my_queue, READ),
+    "spot.list": (spot_checks.list_checks, WORK),
+    "spot.summary": (spot_checks.summary, READ),
 }
 
 NO_REPLAY = {name for name in OPERATIONS if name.split(".")[0] in {"lookup", "packet", "care"}}

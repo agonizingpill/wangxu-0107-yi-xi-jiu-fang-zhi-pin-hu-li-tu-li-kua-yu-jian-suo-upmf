@@ -112,9 +112,9 @@ def search(conn, body, role):
     separated = first and (len(matches) == 1 or first["score"] - matches[1]["score"] >= .8)
     proposed = first["term"] if separated else None
     conn.execute(
-        "INSERT INTO lookup_sessions(code,accession,query,source_language,target_language,version_digest,hits,selected_term) "
-        "VALUES (?,?,?,?,?,?,?,?)",
-        (lookup_code, code, query, locale[1], locale[2], version, packed(matches), proposed),
+        "INSERT INTO lookup_sessions(code,accession,query,source_language,target_language,version_digest,hits,"
+        "selected_term,auto_selected_term) VALUES (?,?,?,?,?,?,?,?,?)",
+        (lookup_code, code, query, locale[1], locale[2], version, packed(matches), proposed, proposed),
     )
     return {"lookup": lookup_code, "results": filters(role, matches), "cache_hit": bool(hit),
             "status": "found" if proposed else "choose_term" if matches else "no_reviewed_match",
